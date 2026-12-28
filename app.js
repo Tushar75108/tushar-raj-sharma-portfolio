@@ -11,7 +11,7 @@ card.className='card'
 card.dataset.type=type
 card.innerHTML=`<svg class="art" aria-hidden="true" viewBox="0 0 550 300" style="background:${bg}"><defs><pattern id="g${i}" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M0 28V0H28" fill="none" stroke="#181816" opacity=".22"/></pattern></defs><rect width="550" height="300" fill="url(#g${i})"/><g transform="translate(275 150) rotate(-8)" stroke="#181816" stroke-width="4" fill="none" style="filter:drop-shadow(7px 9px #181816)">${art}</g></svg><small>${type.toUpperCase()} / ${field.toUpperCase()}</small><h3>${name}</h3><p>${question}</p>`
 card.onclick=()=>{
-$('article').innerHTML=`<small>${field} · 2026</small><h2 id="title">${name}</h2><h3>${question}</h3><p>${method}</p><h3>${heading}</h3><p>${result}</p><strong>${tools}</strong>`
+$('dialog article').innerHTML=`<small>${field} · 2026</small><h2 id="title">${name}</h2><h3>${question}</h3><p>${method}</p><h3>${heading}</h3><p>${result}</p><strong>${tools}</strong>`
 modal.showModal(); modal.scrollTop=0
 }
 $('#grid').append(card)
