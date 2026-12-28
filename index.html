@@ -2,13 +2,44 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tushar Raj Sharma | Product Management & Analytics</title>
 <meta name="description" content="Explore Tushar Raj Sharma’s product case studies, data analysis and engineering work across insurance, commerce and procurement.">
-<link rel="stylesheet" href="style.css"><script defer src="app.js"></script><style>
+<link rel="stylesheet" href="style.css"><script defer src="app.js?v=3"></script><style>
 .skillset{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:36px 30px;margin-top:36px}
 .skillset article{border-top:3px solid var(--yellow);padding-top:16px}
 .skillset h3{font-size:24px}.skillset p{font-size:16px;margin:12px 0 0}
 .skillset ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .skillset li{border:1px solid #ccc9be;border-radius:20px;padding:6px 11px;font-size:14px}
 @media(max-width:730px){nav.open{gap:10px;font-size:14px;flex-wrap:wrap}}
+html{--paper:#090d16;--ink:#f6f7fb;--yellow:#ffda43;color-scheme:dark}
+body{background:radial-gradient(ellipse 52% 650px at 75% 280px,#14213c,transparent),var(--paper)}
+body:before{content:"";position:absolute;inset:0 0 auto;height:850px;pointer-events:none;background-image:linear-gradient(#8db2ff09 1px,transparent 1px),linear-gradient(90deg,#8db2ff09 1px,transparent 1px);background-size:52px 52px;mask-image:linear-gradient(black,transparent)}
+header,.hero{position:relative}header{z-index:2}
+.bar,section,details,.skillset li,#filters button{border-color:#30394a}
+.bar .btn{color:var(--ink);background:#ffffff08;border:1px solid #596374}
+.bar .btn:hover,#filters [aria-pressed=true],#filters button:hover,.yellow,footer{background:var(--yellow);color:#090d16;border-color:var(--yellow)}
+p{color:#b4bdce}.hero small,.card small,summary small,dialog small,span{color:var(--yellow)}em{background:currentColor}
+.hero h1{letter-spacing:-.07em}.hero{padding:clamp(42px,4vw,70px) 0}
+.hero img{filter:drop-shadow(0 0 42px #fdda2822)}
+.stage{position:relative;min-width:0}.stage canvas{display:block;width:100%;aspect-ratio:1;cursor:grab;touch-action:pan-y}.stage canvas:active{cursor:grabbing}
+.controls{display:flex;justify-content:center;gap:6px;align-items:center;margin-top:-3%;position:relative}
+.controls button,.jump,.next{font:bold 13px Arial;padding:10px 15px;border-radius:22px;border:1px solid #40495e}
+.controls button:hover,.controls [aria-pressed=true],.jump:hover,.next:hover{background:#ffda43;color:#090d16;border-color:#ffda43}
+.controls button:last-child{width:38px;padding:10px 0}
+dialog{background:#101827;border:1px solid #485169}dialog::backdrop{background:#03060cbb;backdrop-filter:blur(8px)}
+.next,.jump{display:block;margin-top:22px;color:var(--yellow)}
+.skillset article{background:linear-gradient(135deg,#141d2e,#0f141f);padding:24px;border:1px solid #293449;border-radius:18px;transition:.3s}
+.skillset{gap:16px}.skillset article:hover{border-color:#ffda43}.skillset li{color:#bcecff;background:#182736}
+footer .row{border-color:#1414146b}
+#meter{position:fixed;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,#76dcff,#ffda43);transform-origin:left;z-index:6}
+.demo{background:#1b273c;border-radius:14px;padding:18px;margin:20px 0}.demo input{display:block;width:100%;margin:12px 0;accent-color:var(--yellow)}.demo output{display:block;font-size:22px;font-weight:bold;color:var(--yellow);margin-top:16px}
+@media(min-width:731px) and (max-width:970px){nav{gap:14px}.controls button{padding:9px 10px}.bar{font-size:14px}}
+@media(max-width:730px){.hero{padding:36px 0}.stage{width:min(100%,410px);margin:10px auto 0}.controls button{padding:10px}.bar .btn{padding:10px 12px}.hero h1{margin:22px 0}.actions{margin-top:22px}body{background:radial-gradient(ellipse 100% 350px at 50% 600px,#14213c,transparent),var(--paper)}}
+@media(prefers-reduced-motion:no-preference){
+.hero>div:first-child,dialog[open],.card:not([hidden]){animation:appear .55s both}
+@keyframes appear{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
+.art{transition:transform .25s ease-out;transform:perspective(850px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.brand:hover i{transform:rotate(120deg)}i{transition:transform .65s}
+@supports(animation-timeline:view()){.split,.skillset article{animation:appear linear both;animation-timeline:view();animation-range:entry 0% entry 23%}}
+}
 </style></head>
 <body id="top"><header><div class="wrap bar"><a class="brand" href="#top"><i></i>TRS</a><nav id="nav"><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#about">About</a></nav><a class="btn" href="#contact">Get in touch <b>↗</b></a><button id="menu" aria-expanded="false" aria-controls="nav">Menu</button></div></header>
 <main class="wrap"><div class="hero"><div><small><em></em> PRODUCT MANAGEMENT & ANALYTICS</small>
