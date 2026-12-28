@@ -24,3 +24,115 @@ document.querySelectorAll('.card').forEach(c=>c.hidden=btn.textContent!=='All'&&
 $('#menu').onclick=()=>$('#menu').setAttribute('aria-expanded',$('nav').classList.toggle('open'))
 $('nav').onclick=()=>{$('nav').classList.remove('open');$('#menu').setAttribute('aria-expanded',false)}
 
+
+// Interactive point cloud. All shapes use the same points for continuous transitions.
+function buildStage(){
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ const stage=document.createElement('div')
+ stage.className='stage'
+ stage.innerHTML='<canvas aria-label="Interactive particle sculpture. Drag horizontally to rotate."></canvas><div class="controls"><button aria-pressed="true">Knot</button><button aria-pressed="false">Globe</button><button aria-pressed="false">Wave</button><button aria-label="Pause animation">Ⅱ</button></div>'
+ const canvas=stage.querySelector('canvas'),ctx=canvas.getContext('2d')
+ if(!ctx)return
+ $('.hero img').replaceWith(stage)
+ const buttons=[...stage.querySelectorAll('button')],pause=buttons.pop()
+ const {sin,cos,PI}=Math,tau=2*PI
+ const points=[],rows=132,cols=32
+ for(let j=0;j<rows;j++){
+  const u=j/rows,t=u*tau
+  for(let i=0;i<cols;i++){
+   const v=i/cols,a=v*tau,b=(.5-(i+.5)/cols)*PI
+   const r=.56+.245*cos(3*t)+.145*cos(a)
+   const knot=[r*cos(2*t),r*sin(2*t),.31*sin(3*t)+.145*sin(a)]
+   const globe=[.77*cos(b)*cos(t),.77*sin(b),.77*cos(b)*sin(t)]
+   const wave=[(u-.5)*1.8,(v-.5)*1.08,(v-.5)*.8]
+   points.push({shapes:[knot,globe,wave],p:knot.slice(),t,a,i,j})
+  }
+ }
+ let mode=0,stopped=reduced.matches,visible=true,frame=0,last=0,time=0,yaw=0,pitch=.38,drag=null,transition=0
+ const palette=Array.from({length:64},(_,i)=>{
+  const k=i/63
+  return 'rgb('+Math.round(88+167*k)+','+Math.round(183+47*k)+','+Math.round(255-190*k)+')'
+ })
+ function draw(now){
+  frame=0
+  const dt=Math.min(.05,(now-last)/1000);last=now
+  if(!stopped&&!drag)time+=dt
+  const size=canvas.width,scale=size*.456
+  ctx.clearRect(0,0,size,size)
+  const angle=yaw+(mode===2?.22*sin(time*.45):time*.31),c=cos(angle),s=sin(angle),h=pitch+.14*sin(time*.55),ch=cos(h),sh=sin(h)
+  const mix=reduced.matches?1:1-Math.exp(-dt*6)
+  ctx.globalCompositeOperation='lighter'
+  for(const {shapes,p,t,a,i,j} of points){
+   const target=shapes[mode]
+   for(let d=0;d<3;d++)p[d]+=(target[d]-p[d])*mix
+   const wave=mode===2?.19*sin(t*1.6+a*.7+time*1.8)+.11*cos(a+time):0
+   const x=p[0]*c+p[2]*s,z=p[2]*c-p[0]*s,y=p[1]*ch-z*sh+wave,depth=p[1]*sh+z*ch
+   const k=scale/(1-depth*.24),px=size*.5+x*k,py=size*.5+y*k
+   const color=Math.round(31.5+31.5*sin(t+time*.37+.48*cos(a)))
+   const radius=k*(.0038+.0023*(depth+1))
+   ctx.fillStyle=palette[color]
+   ctx.globalAlpha=Math.min(.95,.56+depth*.45)
+   ctx.fillRect(px-radius,py-radius,2*radius,2*radius)
+   if((j+i)%4===0){
+    ctx.globalAlpha=.045
+    ctx.fillRect(px-3*radius,py-3*radius,6*radius,6*radius)
+   }
+  }
+  if(visible&&(!stopped||now<transition))schedule()
+ }
+ function schedule(){if(!frame&&visible)frame=requestAnimationFrame(draw)}
+ function sync(){
+  pause.textContent=stopped?'▶':'Ⅱ'
+  pause.setAttribute('aria-label',stopped?'Play animation':'Pause animation')
+  schedule()
+ }
+ pause.onclick=()=>{stopped=!stopped;sync()}
+ reduced.onchange=()=>{stopped=reduced.matches;sync()}
+ buttons.forEach((button,n)=>button.onclick=()=>{
+  mode=n;yaw=0;pitch=n===2?.6:.38
+  buttons.forEach((el,i)=>el.setAttribute('aria-pressed',i===n))
+  transition=reduced.matches?0:performance.now()+1200;schedule()
+ })
+ canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,pitch]}
+ canvas.onpointermove=e=>{if(drag){yaw=drag[2]+(e.clientX-drag[0])*.012;pitch=drag[3]+(e.clientY-drag[1])*.009;schedule()}}
+ canvas.onlostpointercapture=()=>drag=null
+ new ResizeObserver(()=>{canvas.width=canvas.height=Math.round(canvas.clientWidth*Math.min(devicePixelRatio,2));schedule()}).observe(canvas)
+ new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule()}).observe(canvas)
+ sync()
+}
+buildStage()
+const cards=[...document.querySelectorAll('.card')]
+cards.forEach((card,i)=>{
+ card.onpointermove=e=>{
+  if(e.pointerType!=='mouse')return
+  const box=card.getBoundingClientRect()
+  card.style.setProperty('--rx',(0.5-(e.clientY-box.top)/box.height)*11+'deg')
+  card.style.setProperty('--ry',((e.clientX-box.left)/box.width-.5)*14+'deg')
+ }
+ card.onpointerleave=()=>{card.style.removeProperty('--rx');card.style.removeProperty('--ry')}
+ card.addEventListener('click',()=>{
+  const body=$('dialog article')
+  if(i===1){
+   body.insertAdjacentHTML('beforeend','<div class="demo"><small>TRY A SALES SCENARIO · SAMPLE DATA</small><br><label>Orders · <b id="count"></b><input type="range" min="10" max="500" step="10" value="100"></label><label>Average order value · <b id="avg"></b><input type="range" min="100" max="3000" step="50" value="500"></label><output></output></div>')
+   const [q,a]=body.querySelectorAll('input')
+   const update=()=>{$('#count').textContent=q.value;$('#avg').textContent='₹'+a.value;$('.demo output').textContent='Revenue  ₹'+(q.value*a.value).toLocaleString('en-IN')}
+   q.oninput=a.oninput=update;update()
+  }
+  const next=(i+1)%cards.length
+  body.insertAdjacentHTML('beforeend','<button class="next">Next · '+projects[next][0]+' →</button>')
+  $('.next').onclick=()=>{cards[next].click();$('dialog form button').focus()}
+ })
+})
+document.querySelectorAll('.skillset article').forEach((el,i)=>{
+ const n=[1,2,3,1,0,1][i]
+ if(i===5){
+  el.insertAdjacentHTML('beforeend','<button class="jump">See engineering role ↑</button>')
+  el.querySelector('button').onclick=()=>{const job=$('#experience details:nth-child(2)');job.open=true;job.querySelector('summary').focus();job.scrollIntoView({block:'center'})}
+ }else{
+  el.insertAdjacentHTML('beforeend','<button class="jump">Explore '+projects[n][0]+' ↗</button>')
+  el.querySelector('button').onclick=()=>cards[n].click()
+ }
+})
+document.body.insertAdjacentHTML('afterbegin','<div id="meter" aria-hidden="true"></div>')
+function measure(){ $('#meter').style.transform='scaleX('+scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+')' }
+addEventListener('scroll',measure,{passive:true});addEventListener('resize',measure);measure()
