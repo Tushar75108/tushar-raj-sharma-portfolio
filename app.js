@@ -10,9 +10,11 @@ const card=document.createElement('button')
 card.className='card'
 card.dataset.type=type
 card.innerHTML=`<svg class="art" aria-hidden="true" viewBox="0 0 550 300" style="background:${bg}"><defs><pattern id="g${i}" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M0 28V0H28" fill="none" stroke="#181816" opacity=".22"/></pattern></defs><rect width="550" height="300" fill="url(#g${i})"/><g transform="translate(275 150) rotate(-8)" stroke="#181816" stroke-width="4" fill="none" style="filter:drop-shadow(7px 9px #181816)">${art}</g></svg><small>${type.toUpperCase()} / ${field.toUpperCase()}</small><h3>${name}</h3><p>${question}</p>`
+card.insertAdjacentHTML('beforeend','<span class="try">'+['Plan a beta test','Simulate revenue','Compare model scores','Screen contracts'][i]+' →</span>')
 card.onclick=()=>{
 $('dialog article').innerHTML=`<small>${field} · 2026</small><h2 id="title">${name}</h2><h3>${question}</h3><p>${method}</p><h3>${heading}</h3><p>${result}</p><strong>${tools}</strong>`
-modal.showModal(); modal.scrollTop=0
+if(!modal.open)modal.showModal()
+modal.scrollTop=0
 }
 $('#grid').append(card)
 })
@@ -101,6 +103,65 @@ function buildStage(){
  sync()
 }
 buildStage()
+function renderDemo(body,index){
+ const panel=document.createElement('div')
+ panel.className='demo'
+ body.querySelector('h3').after(panel)
+ const slider=(label,min,max,step,value)=>`<label>${label} · <b></b><input type="range" min="${min}" max="${max}" step="${step}" value="${value}"></label>`
+ const bar=(name,value,width,gold=false)=>`<div class="barlabel"><span style="color:inherit">${name}</span><b>${value}</b></div><div class="track" aria-hidden="true"><div class="${gold?'gold':''}" style="width:${width}%"></div></div>`
+ function setup(title,controls,calculate){
+  panel.innerHTML='<small>'+title+'</small>'+controls+'<div class="chart"></div><output></output><div class="note"></div>'
+  const fields=[...panel.querySelectorAll('input,select')]
+  function update(){
+   const [labels,chart,answer,note]=calculate(...fields.map(f=>Number(f.value)))
+   fields.forEach((f,i)=>{
+    if(f.type==='range'){
+     f.previousElementSibling.textContent=labels[i]
+     f.setAttribute('aria-valuetext',labels[i])
+    }
+   })
+   panel.querySelector('.chart').innerHTML=chart
+   panel.querySelector('output').textContent=answer
+   panel.querySelector('.note').textContent=note
+  }
+  panel.oninput=update
+  update()
+ }
+ if(index===0){
+  setup('30-DAY ACTIVATION · PLANNING SCENARIO',slider('Beta users',500,1000,100,800)+slider('Assumed activation rate',0,100,1,55),(users,rate)=>{
+   const active=users*rate/100,goal=users*.6,diff=active-goal
+   return [[users,rate+'%'],bar('Projected',active+' users',rate)+bar('Proposed target · 60%',goal+' users',60,true),
+    diff===0?'Target met':Math.abs(diff)+' users '+(diff<0?'below':'above')+' target',
+    'At '+rate+'%, '+active+' of '+users+' beta users would activate within 30 days. These are projections for the proposed referral test.']
+  })
+ }else if(index===1){
+  const money=n=>'₹'+n.toLocaleString('en-IN')
+  setup('TRY A SALES SCENARIO · SAMPLE DATA',slider('Orders',10,500,10,100)+slider('Average order value',100,3000,50,500),(q,a)=>
+   [[q,money(a)],'','Revenue '+money(q*a),q+' orders × '+money(a)+' per order'])
+ }else if(index===2){
+  setup('XGBOOST · REPORTED SCORES',slider('Choose a minimum AUC',500,800,1,650),(value)=>{
+   const limit=value/1000
+   const score=(label,x)=>bar(label,x.toFixed(3)+(x>=limit?' · Pass':' · Below'),100*x,x>=limit)
+   return [[limit.toFixed(3)],score('Earlier interviews',.662)+score('Later interviews',.635),
+    limit<=.635?'Both scores pass':limit<=.662?'Only the earlier score passes':'Both scores fall short',
+    'AUC measures how well the model separates the two groups. It fell by 0.027 on later interviews. The cutoff is yours to experiment with. Both scores stay fixed.']
+  })
+ }else{
+  // Fictional awards in USD millions. Each supplier row can repeat an award ID.
+  const rows=[['A1','North',4],['A1','North',4],['A2','North',18],['B1','East',7],['B2','East',9],['B2','East',9],['B3','East',2],['C1','West',14],['C1','West',14],['C2','West',3]]
+  setup('MARKET SCREEN · FICTIONAL AWARDS',slider('Maximum award',1,20,1,20)+'<label>Counting method<select><option value="0">Count each contract once</option><option value="1">Repeat award for each supplier</option></select></label>',(cap,repeat)=>{
+   const eligible=rows.filter(row=>row[2]<=cap)
+   const unique=[...new Map(eligible.map(row=>[row[0],row])).values()]
+   const selected=repeat?eligible:unique
+   const sum=list=>list.reduce((total,row)=>total+row[2],0)
+   const excess=sum(eligible)-sum(unique)
+   const totals=['North','East','West'].map(name=>[name,sum(selected.filter(row=>row[1]===name))]).sort((a,b)=>b[1]-a[1])
+   const chart=totals.map(([name,total],i)=>bar(name,'$'+total+'M',100*total/Math.max(1,totals[0][1]),i===0)).join('')
+   return [['$'+cap+'M'],chart,'$'+sum(selected)+'M '+(repeat?'before deduplication':'in unique awards'),
+    unique.length?eligible.length+' supplier rows cover '+unique.length+' distinct contracts. '+(repeat?'Repeated awards inflate this total by $':'Counting each contract once removes $')+excess+'M.':'No awards match. Increase the maximum to $2M or more.']
+  })
+ }
+}
 const cards=[...document.querySelectorAll('.card')]
 cards.forEach((card,i)=>{
  card.onpointermove=e=>{
@@ -112,12 +173,7 @@ cards.forEach((card,i)=>{
  card.onpointerleave=()=>{card.style.removeProperty('--rx');card.style.removeProperty('--ry')}
  card.addEventListener('click',()=>{
   const body=$('dialog article')
-  if(i===1){
-   body.insertAdjacentHTML('beforeend','<div class="demo"><small>TRY A SALES SCENARIO · SAMPLE DATA</small><br><label>Orders · <b id="count"></b><input type="range" min="10" max="500" step="10" value="100"></label><label>Average order value · <b id="avg"></b><input type="range" min="100" max="3000" step="50" value="500"></label><output></output></div>')
-   const [q,a]=body.querySelectorAll('input')
-   const update=()=>{$('#count').textContent=q.value;$('#avg').textContent='₹'+a.value;$('.demo output').textContent='Revenue  ₹'+(q.value*a.value).toLocaleString('en-IN')}
-   q.oninput=a.oninput=update;update()
-  }
+  renderDemo(body,i)
   const next=(i+1)%cards.length
   body.insertAdjacentHTML('beforeend','<button class="next">Next · '+projects[next][0]+' →</button>')
   $('.next').onclick=()=>{cards[next].click();$('dialog form button').focus()}
