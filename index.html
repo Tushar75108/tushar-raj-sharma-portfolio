@@ -109,11 +109,11 @@ dialog article>small{padding-right:34px}
 @media(prefers-reduced-motion:no-preference){
  .timeline summary:before{transition:transform .4s,background .35s,box-shadow .4s}
  .timeline details[open] p{animation:appear .35s both}
- .emblem{animation:floatSkill 3.65s ease-in-out var(--delay) infinite;animation-play-state:paused}
+ .emblem{animation:floatSkill 5.2s ease-in-out var(--delay) infinite;animation-play-state:paused}
  .floating .emblem{animation-play-state:running}
  .emblem svg{transition:transform .35s}
  .skillset article:is(:hover,:focus-within) svg{transform:rotate(-9deg) scale(1.12)}
- @keyframes floatSkill{0%,100%{transform:translateY(6px) rotate(-6deg)}50%{transform:translateY(-8px) rotate(6deg)}}
+ @keyframes floatSkill{0%,100%{transform:translateY(3px) rotate(-2deg)}50%{transform:translateY(-4px) rotate(2deg)}}
 }
 
 /* Keep copy visible throughout the ink spread. */
@@ -314,6 +314,27 @@ main section{position:relative;border-top-color:transparent}
  @keyframes reviewAward{0%,12%,72%,100%{transform:translate(0,0)}32%{transform:translate(-62px,-37px)}51%{transform:translate(-64px,12px)}}
  @keyframes checkAward{0%,9%,89%,100%{stroke-dashoffset:0;opacity:1}17%,72%{stroke-dashoffset:100;opacity:0}74%{opacity:1}}
 }
+
+/* Only animate the visible skill cards. Keep the original symbols readable at rest. */
+@media(prefers-reduced-motion:no-preference){
+ .floating .metric{transform-box:fill-box;transform-origin:center bottom;animation:compareBars 4.8s ease-in-out infinite}
+ @keyframes compareBars{0%,100%{transform:scaleY(1)}35%{transform:scaleY(.46)}68%{transform:scaleY(1.12)}}
+ .floating .neuron{transform-box:fill-box;transform-origin:center;animation:activateNode 3.4s ease-in-out infinite}
+ @keyframes activateNode{0%,48%,100%{fill:#201933;transform:scale(1)}20%{fill:#eadeff;transform:scale(1.24)}}
+ .floating .scanRow{animation:scanTable 3.8s ease-in-out infinite}
+ @keyframes scanTable{0%,100%{transform:translateY(1px);opacity:.25}25%,75%{opacity:1}50%{transform:translateY(16px);opacity:.55}}
+ .floating .report{animation:plotLine 4.2s ease-in-out infinite;stroke-dasharray:100}
+ @keyframes plotLine{0%{stroke-dashoffset:100}48%,75%{stroke-dashoffset:0}100%{stroke-dashoffset:-100}}
+ .floating .dart{animation:hitTarget 4.5s ease-in-out infinite}
+ .floating .bullseye{transform-origin:15px 17px;animation:targetPulse 4.5s ease-out infinite}
+ @keyframes hitTarget{0%,55%,100%{transform:translate(0,0)}78%{transform:translate(3px,-3px)}90%{transform:translate(-1px,1px)}}
+ @keyframes targetPulse{0%,36%,90%,100%{transform:scale(1);opacity:1}15%{transform:scale(1.52);opacity:.45}}
+ .floating .bracket{animation:codeBrackets 3.6s ease-in-out infinite;--shift:-2.5px}
+ .floating .bracket.right{--shift:2.5px}
+ .floating .execute{stroke-dasharray:100;animation:runCommand 3.6s ease-in-out infinite}
+ @keyframes codeBrackets{0%,75%,100%{transform:translateX(0)}32%,45%{transform:translateX(var(--shift))}}
+ @keyframes runCommand{0%,70%,100%{stroke-dashoffset:0}30%{stroke-dashoffset:93}}
+}
 </style></head>
 <body id="top"><header><div class="wrap bar"><a class="brand" href="#top"><i></i><strong>Tushar Raj Sharma</strong></a><nav id="nav" aria-label="Portfolio sections"><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#about">About</a></nav><a class="btn" href="#contact" aria-label="Get in touch" title="Get in touch">Get in touch <b>↗</b></a><button id="menu" aria-expanded="false" aria-controls="nav">Menu</button></div></header>
 <main class="wrap"><div class="hero"><div><small><em></em> PRODUCT MANAGEMENT & ANALYTICS</small>
@@ -332,12 +353,12 @@ main section{position:relative;border-top-color:transparent}
 <details><summary><small>DEC 2022 – DEC 2023</small><h3>Junior Data Engineer</h3>FiftyFive Technologies</summary><p>I built an AI presentation tool with LangChain and FAISS that reduced manual slide creation effort by 90%. I also built a FastAPI service with MongoDB to give users real-time feedback on workouts.</p></details>
 <details><summary><small>JUL – AUG 2021</small><h3>Development Intern</h3>Recenturesoft Infotech Pvt Ltd</summary><p>I built role-based access controls in Django so administrators could choose which features each user could access.</p></details></div></section>
 <section id="skills"><h2>Skills</h2><div class="skillset">
-<article style="--tint:#73ddff;--delay:-0.68s"><div class="emblem" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 27V5M4 27H29M10 22v-5m7 5V12m7 10V9M8 12l7-6 5 1 7-4"/></svg></div><h3>Python & data analysis</h3><ul><li>Python</li><li>Pandas</li><li>NumPy</li><li>Excel</li><li>Statistical testing</li></ul><p>I used Python and Pandas to break down ShopEase revenue by order volume and average order value.</p></article>
-<article style="--tint:#cc9cff;--delay:-1.36s"><div class="emblem" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8l8 8-8 8m16 0-8-8 8-8M8 8h16M8 24h16"/><g fill="#201933"><circle cx="8" cy="8" r="3.5"/><circle cx="24" cy="8" r="3.5"/><circle cx="8" cy="24" r="3.5"/><circle cx="24" cy="24" r="3.5"/><circle cx="16" cy="16" r="3.5"/></g></svg></div><h3>Machine learning</h3><ul><li>K-Means</li><li>PCA</li><li>XGBoost</li><li>Regression</li></ul><p>I compared six models on consumer interviews and tested how well XGBoost performed on newer responses.</p></article>
-<article style="--tint:#69f4c4;--delay:-2.04s"><div class="emblem" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="16" cy="7" rx="11" ry="4"/><path d="M5 7v18c0 5 22 5 22 0V7M5 16c0 5 22 5 22 0"/></svg></div><h3>SQL & databases</h3><ul><li>SQL</li><li>MySQL</li><li>SQLite</li><li>MongoDB</li><li>MongoDB Atlas</li></ul><p>I used MongoDB Atlas for ProcureIQ and MongoDB to store workout data for a FastAPI service.</p></article>
-<article style="--tint:#ffae76;--delay:-2.72s"><div class="emblem" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="26" height="22" rx="4"/><path d="M3 12h26M13 12v15m5-6 3-3 3 2"/></svg></div><h3>Dashboards & reporting</h3><ul><li>Streamlit</li><li>Plotly</li><li>Atlas Charts</li><li>Power BI basics</li></ul><p>I built an interactive dashboard to compare sales across customer segments, categories and time periods.</p></article>
-<article style="--tint:#ffda43;--delay:-3.4000000000000004s"><div class="emblem" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="17" r="12"/><circle cx="15" cy="17" r="6"/><path d="M15 17 28 4m-5 5V3m0 6h6"/></svg></div><h3>Product management</h3><ul><li>Customer research</li><li>MVP scoping</li><li>MoSCoW</li><li>KPI tracking</li></ul><p>I planned a 20-week roadmap for FirstCover and defined the first release and a test for customer referrals.</p></article>
-<article style="--tint:#ff94ba;--delay:-4.08s"><div class="emblem" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10 9-7 7 7 7m12-14 7 7-7 7M19 4l-6 24"/></svg></div><h3>Backend & automation</h3><ul><li>FastAPI</li><li>Django</li><li>LangChain</li><li>FAISS</li><li>ETL</li></ul><p>I built a presentation tool with LangChain and FAISS that cut manual slide creation effort by 90%.</p></article>
+<article style="--tint:#73ddff;--delay:-0.68s"><div class="emblem" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4V27H29"/><g stroke-width="3"><path class="metric" d="M10 22V17"/><path class="metric" d="M17 22V14" style="animation-delay:-1.2s"/><path class="metric" d="M24 22V10" style="animation-delay:-2.4s"/></g><path d="M8 12l7-5 5 1 7-5"/></svg></div><h3>Python & data analysis</h3><ul><li>Python</li><li>Pandas</li><li>NumPy</li><li>Excel</li><li>Statistical testing</li></ul><p>I used Python and Pandas to break down ShopEase revenue by order volume and average order value.</p></article>
+<article style="--tint:#cc9cff;--delay:-1.36s"><div class="emblem" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path opacity=".6" d="M6 7L16 16 6 25M26 7L16 16 26 25M6 7V25M26 7V25"/><g fill="#201933"><circle class="neuron" cx="6" cy="7" r="3.3"/><circle class="neuron" cx="6" cy="25" r="3.3"/><circle class="neuron" style="animation-delay:.55s" cx="16" cy="16" r="3.5"/><circle class="neuron" style="animation-delay:1.1s" cx="26" cy="7" r="3.3"/><circle class="neuron" style="animation-delay:1.1s" cx="26" cy="25" r="3.3"/></g></svg></div><h3>Machine learning</h3><ul><li>K-Means</li><li>PCA</li><li>XGBoost</li><li>Regression</li></ul><p>I compared six models on consumer interviews and tested how well XGBoost performed on newer responses.</p></article>
+<article style="--tint:#69f4c4;--delay:-2.04s"><div class="emblem" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="16" cy="7" rx="11" ry="4"/><path d="M5 7v18c0 5 22 5 22 0V7M5 16c0 5 22 5 22 0"/><path class="scanRow" d="M6 8q10 7 20 0" stroke-width="3" opacity=".65"/></svg></div><h3>SQL & databases</h3><ul><li>SQL</li><li>MySQL</li><li>SQLite</li><li>MongoDB</li><li>MongoDB Atlas</li></ul><p>I used MongoDB Atlas for ProcureIQ and MongoDB to store workout data for a FastAPI service.</p></article>
+<article style="--tint:#ffae76;--delay:-2.72s"><div class="emblem" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="28" height="22" rx="3"/><path d="M2 11h28M11 11v16M6 16h1m-1 4h1"/><path class="report" pathLength="100" d="M15 23l4-5 3 2 4-6"/></svg></div><h3>Dashboards & reporting</h3><ul><li>Streamlit</li><li>Plotly</li><li>Atlas Charts</li><li>Power BI basics</li></ul><p>I built an interactive dashboard to compare sales across customer segments, categories and time periods.</p></article>
+<article style="--tint:#ffda43;--delay:-3.4000000000000004s"><div class="emblem" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="17" r="12"/><circle class="bullseye" cx="15" cy="17" r="6"/><path class="dart" d="M15 17 25 7V4m0 3h3"/></svg></div><h3>Product management</h3><ul><li>Customer research</li><li>MVP scoping</li><li>MoSCoW</li><li>KPI tracking</li></ul><p>I planned a 20-week roadmap for FirstCover and defined the first release and a test for customer referrals.</p></article>
+<article style="--tint:#ff94ba;--delay:-4.08s"><div class="emblem" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="bracket" d="M11 9l-6 7 6 7"/><path class="bracket right" d="M21 9l6 7-6 7"/><path class="execute" pathLength="100" d="M19 5l-6 22"/></svg></div><h3>Backend & automation</h3><ul><li>FastAPI</li><li>Django</li><li>LangChain</li><li>FAISS</li><li>ETL</li></ul><p>I built a presentation tool with LangChain and FAISS that cut manual slide creation effort by 90%.</p></article>
 </div></section>
 <section id="about" class="split"><div class="about-title"><h2>About me</h2>
 <svg class="ink-art" viewBox="0 0 320 280" aria-hidden="true">
