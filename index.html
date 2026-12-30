@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tushar Raj Sharma | Product Management & Analytics</title>
 <meta name="description" content="Explore Tushar Raj Sharma’s product case studies, data analysis and engineering work across insurance, commerce and procurement.">
-<link rel="stylesheet" href="style.css"><script defer src="app.js?v=5"></script><style>
+<link rel="stylesheet" href="style.css"><script defer src="app.js?v=6"></script><style>
 .skillset{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:36px 30px;margin-top:36px}
 .skillset article{border-top:3px solid var(--yellow);padding-top:16px}
 .skillset h3{font-size:24px}.skillset p{font-size:16px;margin:12px 0 0}
@@ -73,8 +73,8 @@ dialog article>small{padding-right:34px}
 .portal{position:absolute;inset:0;pointer-events:none;display:grid;place-items:center;overflow:hidden;z-index:3}
 .portal .art{margin:0}
 @media(prefers-reduced-motion:no-preference){
- .card .art g{transform-origin:0 0;transition:scale .45s}
- .card:hover .art g,.card:focus-visible .art g{scale:1.04}
+ .card .art>g{transform-origin:0 0;transition:scale .45s}
+ .card:hover .art>g,.card:focus-visible .art>g{scale:1.04}
  dialog[open]{animation:none}
 }
 
@@ -228,7 +228,7 @@ main section{position:relative;border-top-color:transparent}
  }
  .card.arrived .art{animation:portalIn 1.35s cubic-bezier(.19,.72,.26,1) both}
  @keyframes portalIn{from{clip-path:circle(10% at center);scale:.87}to{clip-path:circle(72% at center);scale:1}}
- .card.arrived .art g{animation:zoomOut 1.4s ease-out}
+ .card.arrived .art>g{animation:zoomOut 1.4s ease-out}
  @keyframes zoomOut{from{scale:1.32;transform-origin:275px 150px}to{scale:1;transform-origin:275px 150px}}
  .timeline details:not(.ahead) summary:before{animation:lightUp 1.15s ease-out}
  @keyframes lightUp{30%{transform:scale(1.5);box-shadow:0 0 0 8px #ffcf5828,0 0 22px var(--tone)}}
@@ -293,6 +293,26 @@ main section{position:relative;border-top-color:transparent}
  }
  @keyframes inkCyan{0%,100%{stop-color:#6be1ff}50%{stop-color:#9d95ff}}
  @keyframes inkGold{0%,100%{stop-color:#ffdb55}50%{stop-color:#ff9981}}
+}
+
+/* Move only the illustration components. The outer group owns the portal zoom. */
+@media(prefers-reduced-motion:no-preference){
+ .card.arrived .cross{transform-box:fill-box;transform-origin:center;animation:pulseCross 3.6s ease-in-out infinite}
+ .card.arrived .heartbeat{stroke-dasharray:100;animation:drawPulse 3.6s ease-in-out infinite}
+ @keyframes pulseCross{0%,24%,48%,100%{transform:scale(1)}31%{transform:scale(1.13)}39%{transform:scale(.96)}}
+ @keyframes drawPulse{0%{stroke-dashoffset:100;opacity:0}9%{opacity:1}56%,76%{stroke-dashoffset:0;opacity:1}95%,100%{stroke-dashoffset:0;opacity:0}}
+ .card.arrived .sales-bar{transform-box:fill-box;transform-origin:50% 100%;animation:orders 5.6s ease-in-out var(--delay) infinite}
+ @keyframes orders{0%,100%{transform:scaleY(.92)}25%{transform:scaleY(.49)}54%{transform:scaleY(1.08);fill:#70baff}78%{transform:scaleY(.7)}}
+ .card.arrived .face{transform-box:fill-box;transform-origin:center;animation:sentiment 5s ease-in-out infinite}
+ .card.arrived .cheerful{animation-delay:-2.5s}
+ .card.arrived .eyes{transform-box:fill-box;transform-origin:center;animation:blinkEyes 5s ease-in-out infinite}
+ .card.arrived .cheerful .eyes{animation-delay:-2s}
+ @keyframes sentiment{0%,100%{transform:translateY(-9px) rotate(-5deg)}50%{transform:translateY(9px) rotate(5deg)}}
+ @keyframes blinkEyes{0%,34%,39%,100%{transform:scaleY(1)}36.5%{transform:scaleY(.09)}}
+ .card.arrived .lens{animation:reviewAward 6.2s ease-in-out infinite}
+ .card.arrived .verified{stroke-dasharray:100;animation:checkAward 6.2s ease-in-out infinite}
+ @keyframes reviewAward{0%,12%,72%,100%{transform:translate(0,0)}32%{transform:translate(-62px,-37px)}51%{transform:translate(-64px,12px)}}
+ @keyframes checkAward{0%,9%,89%,100%{stroke-dashoffset:0;opacity:1}17%,72%{stroke-dashoffset:100;opacity:0}74%{opacity:1}}
 }
 </style></head>
 <body id="top"><header><div class="wrap bar"><a class="brand" href="#top"><i></i><strong>Tushar Raj Sharma</strong></a><nav id="nav" aria-label="Portfolio sections"><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#about">About</a></nav><a class="btn" href="#contact" aria-label="Get in touch" title="Get in touch">Get in touch <b>↗</b></a><button id="menu" aria-expanded="false" aria-controls="nav">Menu</button></div></header>
