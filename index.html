@@ -276,6 +276,24 @@ main section{position:relative;border-top-color:transparent}
  .rippling .pool:before{animation:waterPulse 1.6s ease-in-out infinite alternate}
  @keyframes waterPulse{to{opacity:.6;transform:translate(-50%,-50%) scale(.58)}}
 }
+
+/* Independent contour motion continues after the entrance mask opens. */
+@media(prefers-reduced-motion:no-preference){
+ .inked .ink-line{transform-origin:160px 136px;animation:inkCurrent 8s ease-in-out var(--phase) infinite}
+ .inked .ink-core{transform-origin:160px 136px;animation:inkGlow 4s ease-in-out infinite}
+ .inked #flow stop:first-child{animation:inkCyan 8s ease-in-out infinite}
+ .inked #flow stop:last-child{animation:inkGold 8s ease-in-out infinite}
+ @keyframes inkCurrent{
+  0%,100%{transform:rotate(-16deg) scale(.95,1)}
+  50%{transform:rotate(16deg) scale(1,.92)}
+ }
+ @keyframes inkGlow{
+  0%,100%{transform:scale(.8);filter:drop-shadow(0 0 3px #ffdc5677)}
+  50%{transform:scale(1.16);filter:drop-shadow(0 0 9px #ffd541cc)}
+ }
+ @keyframes inkCyan{0%,100%{stop-color:#6be1ff}50%{stop-color:#9d95ff}}
+ @keyframes inkGold{0%,100%{stop-color:#ffdb55}50%{stop-color:#ff9981}}
+}
 </style></head>
 <body id="top"><header><div class="wrap bar"><a class="brand" href="#top"><i></i><strong>Tushar Raj Sharma</strong></a><nav id="nav" aria-label="Portfolio sections"><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#about">About</a></nav><a class="btn" href="#contact" aria-label="Get in touch" title="Get in touch">Get in touch <b>↗</b></a><button id="menu" aria-expanded="false" aria-controls="nav">Menu</button></div></header>
 <main class="wrap"><div class="hero"><div><small><em></em> PRODUCT MANAGEMENT & ANALYTICS</small>
@@ -311,39 +329,39 @@ main section{position:relative;border-top-color:transparent}
  </mask>
 </defs>
 <g mask="url(#ink-spread)">
-<g fill="none" stroke="url(#flow)" stroke-width="1.7"><path transform="translate(160 136) rotate(0) scale(1.000)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/>
-<path transform="translate(160 136) rotate(2.8) scale(0.976)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/>
-<path transform="translate(160 136) rotate(5.6) scale(0.952)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/>
-<path transform="translate(160 136) rotate(8.399999999999999) scale(0.928)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/>
-<path transform="translate(160 136) rotate(11.2) scale(0.904)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/>
-<path transform="translate(160 136) rotate(14) scale(0.880)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/>
-<path transform="translate(160 136) rotate(16.799999999999997) scale(0.856)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/>
-<path transform="translate(160 136) rotate(19.599999999999998) scale(0.832)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/>
-<path transform="translate(160 136) rotate(22.4) scale(0.808)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/>
-<path transform="translate(160 136) rotate(25.2) scale(0.784)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/>
-<path transform="translate(160 136) rotate(28) scale(0.760)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/>
-<path transform="translate(160 136) rotate(30.799999999999997) scale(0.736)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/>
-<path transform="translate(160 136) rotate(33.599999999999994) scale(0.712)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/>
-<path transform="translate(160 136) rotate(36.4) scale(0.688)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/>
-<path transform="translate(160 136) rotate(39.199999999999996) scale(0.664)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/>
-<path transform="translate(160 136) rotate(42) scale(0.640)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/>
-<path transform="translate(160 136) rotate(44.8) scale(0.616)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/>
-<path transform="translate(160 136) rotate(47.599999999999994) scale(0.592)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/>
-<path transform="translate(160 136) rotate(50.4) scale(0.568)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/>
-<path transform="translate(160 136) rotate(53.199999999999996) scale(0.544)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/>
-<path transform="translate(160 136) rotate(56) scale(0.520)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/>
-<path transform="translate(160 136) rotate(58.8) scale(0.496)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/>
-<path transform="translate(160 136) rotate(61.599999999999994) scale(0.472)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/>
-<path transform="translate(160 136) rotate(64.39999999999999) scale(0.448)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/>
-<path transform="translate(160 136) rotate(67.19999999999999) scale(0.424)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/>
-<path transform="translate(160 136) rotate(70) scale(0.400)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/>
-<path transform="translate(160 136) rotate(72.8) scale(0.376)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/>
-<path transform="translate(160 136) rotate(75.6) scale(0.352)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/>
-<path transform="translate(160 136) rotate(78.39999999999999) scale(0.328)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/>
-<path transform="translate(160 136) rotate(81.19999999999999) scale(0.304)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/>
-<path transform="translate(160 136) rotate(84) scale(0.280)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/>
-<path transform="translate(160 136) rotate(86.8) scale(0.256)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/></g>
-<circle cx="160" cy="136" r="10" fill="#ffda43"/><path d="M35 41h16m-8-8v16m226 175h16m-8-8v16" stroke="#a2e2ff" stroke-width="2"/>
+<g fill="none" stroke="url(#flow)" stroke-width="1.7"><g class="ink-line" style="--phase:0.000s"><path transform="translate(160 136) rotate(0) scale(1.000)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/></g>
+<g class="ink-line" style="--phase:-0.145s"><path transform="translate(160 136) rotate(2.8) scale(0.976)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/></g>
+<g class="ink-line" style="--phase:-0.290s"><path transform="translate(160 136) rotate(5.6) scale(0.952)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/></g>
+<g class="ink-line" style="--phase:-0.435s"><path transform="translate(160 136) rotate(8.399999999999999) scale(0.928)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/></g>
+<g class="ink-line" style="--phase:-0.580s"><path transform="translate(160 136) rotate(11.2) scale(0.904)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/></g>
+<g class="ink-line" style="--phase:-0.725s"><path transform="translate(160 136) rotate(14) scale(0.880)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/></g>
+<g class="ink-line" style="--phase:-0.870s"><path transform="translate(160 136) rotate(16.799999999999997) scale(0.856)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/></g>
+<g class="ink-line" style="--phase:-1.015s"><path transform="translate(160 136) rotate(19.599999999999998) scale(0.832)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/></g>
+<g class="ink-line" style="--phase:-1.160s"><path transform="translate(160 136) rotate(22.4) scale(0.808)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/></g>
+<g class="ink-line" style="--phase:-1.305s"><path transform="translate(160 136) rotate(25.2) scale(0.784)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/></g>
+<g class="ink-line" style="--phase:-1.450s"><path transform="translate(160 136) rotate(28) scale(0.760)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/></g>
+<g class="ink-line" style="--phase:-1.595s"><path transform="translate(160 136) rotate(30.799999999999997) scale(0.736)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/></g>
+<g class="ink-line" style="--phase:-1.740s"><path transform="translate(160 136) rotate(33.599999999999994) scale(0.712)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/></g>
+<g class="ink-line" style="--phase:-1.885s"><path transform="translate(160 136) rotate(36.4) scale(0.688)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/></g>
+<g class="ink-line" style="--phase:-2.030s"><path transform="translate(160 136) rotate(39.199999999999996) scale(0.664)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/></g>
+<g class="ink-line" style="--phase:-2.175s"><path transform="translate(160 136) rotate(42) scale(0.640)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/></g>
+<g class="ink-line" style="--phase:-2.320s"><path transform="translate(160 136) rotate(44.8) scale(0.616)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/></g>
+<g class="ink-line" style="--phase:-2.465s"><path transform="translate(160 136) rotate(47.599999999999994) scale(0.592)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/></g>
+<g class="ink-line" style="--phase:-2.610s"><path transform="translate(160 136) rotate(50.4) scale(0.568)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/></g>
+<g class="ink-line" style="--phase:-2.755s"><path transform="translate(160 136) rotate(53.199999999999996) scale(0.544)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/></g>
+<g class="ink-line" style="--phase:-2.900s"><path transform="translate(160 136) rotate(56) scale(0.520)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/></g>
+<g class="ink-line" style="--phase:-3.045s"><path transform="translate(160 136) rotate(58.8) scale(0.496)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/></g>
+<g class="ink-line" style="--phase:-3.190s"><path transform="translate(160 136) rotate(61.599999999999994) scale(0.472)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/></g>
+<g class="ink-line" style="--phase:-3.335s"><path transform="translate(160 136) rotate(64.39999999999999) scale(0.448)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/></g>
+<g class="ink-line" style="--phase:-3.480s"><path transform="translate(160 136) rotate(67.19999999999999) scale(0.424)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/></g>
+<g class="ink-line" style="--phase:-3.625s"><path transform="translate(160 136) rotate(70) scale(0.400)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/></g>
+<g class="ink-line" style="--phase:-3.770s"><path transform="translate(160 136) rotate(72.8) scale(0.376)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/></g>
+<g class="ink-line" style="--phase:-3.915s"><path transform="translate(160 136) rotate(75.6) scale(0.352)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/></g>
+<g class="ink-line" style="--phase:-4.060s"><path transform="translate(160 136) rotate(78.39999999999999) scale(0.328)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/></g>
+<g class="ink-line" style="--phase:-4.205s"><path transform="translate(160 136) rotate(81.19999999999999) scale(0.304)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/></g>
+<g class="ink-line" style="--phase:-4.350s"><path transform="translate(160 136) rotate(84) scale(0.280)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/></g>
+<g class="ink-line" style="--phase:-4.495s"><path transform="translate(160 136) rotate(86.8) scale(0.256)" d="M-127 8C-145-60-44-63 1-103S144-87 123-9 75 43 21 103-118 89-127 8Z"/></g></g>
+<circle class="ink-core" cx="160" cy="136" r="10" fill="#ffda43"/><path d="M35 41h16m-8-8v16m226 175h16m-8-8v16" stroke="#a2e2ff" stroke-width="2"/>
 </g></svg></div><div><h3>From engineering to product management</h3><p>At Lokesh Traders, I saw how a late delivery or a billing error could slow down an entire team. That experience shapes the questions I ask when designing a product. Where do people lose time? What would show that a change helped?</p>
 <h3>Education</h3><p><strong>FORE School of Management</strong><br>PGDM in Big Data Analytics · 2026–2028 (expected)</p><p><strong>JK Lakshmipat University</strong><br>B.Tech in Computer Science · 2019–2023</p>
 <h3>Recognition & training</h3><p>Top 30 nationally in IIM Visakhapatnam’s Management Immersion Program (2024). Completed Bloomberg Finance Fundamentals (2026) and Internshala Data Science (82%, 2021).</p><h3>Portfolio inspiration</h3><p><a href="https://www.instagram.com/p/Dfou-ayAdFI/"><u>FLM Freelancing&rsquo;s guide to portfolio builders ↗</u></a> on Instagram inspired the bold type and yellow accents on this site.</p></div></section></main>
