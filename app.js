@@ -12,9 +12,11 @@ card.dataset.type=type
 card.innerHTML=`<svg class="art" aria-hidden="true" viewBox="0 0 550 300" style="background:${bg}"><defs><pattern id="g${i}" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M0 28V0H28" fill="none" stroke="#181816" opacity=".22"/></pattern></defs><rect width="550" height="300" fill="url(#g${i})"/><g transform="translate(275 150) rotate(-8)" stroke="#181816" stroke-width="4" fill="none" style="filter:drop-shadow(7px 9px #181816)">${art}</g></svg><small>${type.toUpperCase()} / ${field.toUpperCase()}</small><h3>${name}</h3><p>${question}</p>`
 card.insertAdjacentHTML('beforeend','<span class="try">'+['Plan a beta test','Simulate revenue','Compare model scores','Screen contracts'][i]+' →</span>')
 card.onclick=()=>{
+const opening=!modal.open
 $('dialog article').innerHTML=`<small>${field} · 2026</small><h2 id="title">${name}</h2><h3>${question}</h3><p>${method}</p><h3>${heading}</h3><p>${result}</p><strong>${tools}</strong>`
 if(!modal.open)modal.showModal()
 modal.scrollTop=0
+if(opening)openPortal(card,i)
 }
 $('#grid').append(card)
 })
@@ -27,82 +29,163 @@ $('#menu').onclick=()=>$('#menu').setAttribute('aria-expanded',$('nav').classLis
 $('nav').onclick=()=>{$('nav').classList.remove('open');$('#menu').setAttribute('aria-expanded',false)}
 
 
-// Interactive point cloud. All shapes use the same points for continuous transitions.
+// Sample text masks once per layout and animate a shared pool of points.
 function buildStage(){
+ const host=$('.stage')
+ if(!host)return
+ const canvas=document.createElement('canvas'),mask=document.createElement('canvas')
+ const glow=document.createElement("canvas"),light=glow.getContext("2d")
+ const ctx=canvas.getContext('2d'),pen=mask.getContext('2d',{willReadFrequently:true})
+ if(!ctx||!pen)return
+ const phrases=['Tushar Raj|Sharma','Product|Management','Data|Analytics','Machine|Learning']
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
- const stage=document.createElement('div')
- stage.className='stage'
- stage.innerHTML='<canvas aria-label="Interactive particle sculpture. Drag horizontally to rotate."></canvas><div class="controls"><button aria-pressed="true">Knot</button><button aria-pressed="false">Globe</button><button aria-pressed="false">Wave</button><button aria-label="Pause animation">Ⅱ</button></div>'
- const canvas=stage.querySelector('canvas'),ctx=canvas.getContext('2d')
- if(!ctx)return
- $('.hero img').replaceWith(stage)
- const buttons=[...stage.querySelectorAll('button')],pause=buttons.pop()
- const {sin,cos,PI}=Math,tau=2*PI
- const points=[],rows=132,cols=32
- for(let j=0;j<rows;j++){
-  const u=j/rows,t=u*tau
-  for(let i=0;i<cols;i++){
-   const v=i/cols,a=v*tau,b=(.5-(i+.5)/cols)*PI
-   const r=.56+.245*cos(3*t)+.145*cos(a)
-   const knot=[r*cos(2*t),r*sin(2*t),.31*sin(3*t)+.145*sin(a)]
-   const globe=[.77*cos(b)*cos(t),.77*sin(b),.77*cos(b)*sin(t)]
-   const wave=[(u-.5)*1.8,(v-.5)*1.08,(v-.5)*.8]
-   points.push({shapes:[knot,globe,wave],p:knot.slice(),t,a,i,j})
-  }
- }
- let mode=0,stopped=reduced.matches,visible=true,frame=0,last=0,time=0,yaw=0,pitch=.38,drag=null,transition=0
- const palette=Array.from({length:64},(_,i)=>{
-  const k=i/63
-  return 'rgb('+Math.round(88+167*k)+','+Math.round(183+47*k)+','+Math.round(255-190*k)+')'
+ const controls=document.createElement('div')
+ controls.className='controls'
+ controls.setAttribute('role','group')
+ controls.setAttribute('aria-label','Particle text')
+ canvas.setAttribute('aria-hidden','true')
+ host.append(canvas,controls)
+ let active=0,paused=reduced.matches,visible=true,frame=0,last=0,elapsed=0
+ let w,h,spacing,targets=[],points=[],scroll=0
+ const mouse={x:-999,y:-999}
+ const tabs=phrases.map((label,i)=>{
+  const button=document.createElement('button')
+  button.title=label.replace('|',' ')
+  button.setAttribute('aria-label',button.title)
+  button.onclick=()=>select(i)
+  controls.append(button)
+  return button
  })
- function draw(now){
-  frame=0
-  const dt=Math.min(.05,(now-last)/1000);last=now
-  if(!stopped&&!drag)time+=dt
-  const size=canvas.width,scale=size*.456
-  ctx.clearRect(0,0,size,size)
-  const angle=yaw+(mode===2?.22*sin(time*.45):time*.31),c=cos(angle),s=sin(angle),h=pitch+.14*sin(time*.55),ch=cos(h),sh=sin(h)
-  const mix=reduced.matches?1:1-Math.exp(-dt*6)
-  ctx.globalCompositeOperation='lighter'
-  for(const {shapes,p,t,a,i,j} of points){
-   const target=shapes[mode]
-   for(let d=0;d<3;d++)p[d]+=(target[d]-p[d])*mix
-   const wave=mode===2?.19*sin(t*1.6+a*.7+time*1.8)+.11*cos(a+time):0
-   const x=p[0]*c+p[2]*s,z=p[2]*c-p[0]*s,y=p[1]*ch-z*sh+wave,depth=p[1]*sh+z*ch
-   const k=scale/(1-depth*.24),px=size*.5+x*k,py=size*.5+y*k
-   const color=Math.round(31.5+31.5*sin(t+time*.37+.48*cos(a)))
-   const radius=k*(.0038+.0023*(depth+1))
-   ctx.fillStyle=palette[color]
-   ctx.globalAlpha=Math.min(.95,.56+depth*.45)
-   ctx.fillRect(px-radius,py-radius,2*radius,2*radius)
-   if((j+i)%4===0){
-    ctx.globalAlpha=.045
-    ctx.fillRect(px-3*radius,py-3*radius,6*radius,6*radius)
-   }
-  }
-  if(visible&&(!stopped||now<transition))schedule()
- }
- function schedule(){if(!frame&&visible)frame=requestAnimationFrame(draw)}
- function sync(){
-  pause.textContent=stopped?'▶':'Ⅱ'
-  pause.setAttribute('aria-label',stopped?'Play animation':'Pause animation')
+ const toggle=document.createElement('button')
+ controls.append(toggle)
+ function select(i){
+  active=i;elapsed=0
+  tabs.forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
+  if(paused)settle()
   schedule()
  }
- pause.onclick=()=>{stopped=!stopped;sync()}
- reduced.onchange=()=>{stopped=reduced.matches;sync()}
- buttons.forEach((button,n)=>button.onclick=()=>{
-  mode=n;yaw=0;pitch=n===2?.6:.38
-  buttons.forEach((el,i)=>el.setAttribute('aria-pressed',i===n))
-  transition=reduced.matches?0:performance.now()+1200;schedule()
- })
- canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,pitch]}
- canvas.onpointermove=e=>{if(drag){yaw=drag[2]+(e.clientX-drag[0])*.012;pitch=drag[3]+(e.clientY-drag[1])*.009;schedule()}}
- canvas.onlostpointercapture=()=>drag=null
- new ResizeObserver(()=>{canvas.width=canvas.height=Math.round(canvas.clientWidth*Math.min(devicePixelRatio,2));schedule()}).observe(canvas)
- new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule()}).observe(canvas)
- sync()
+ function settle(){
+  points.forEach((p,i)=>{const [x,y]=targets[active][i];Object.assign(p,{x,y,vx:0,vy:0})})
+ }
+ function setPaused(value){
+  paused=value
+  toggle.textContent=paused?'▶':'Ⅱ'
+  toggle.setAttribute('aria-label',paused?'Play animation':'Pause animation')
+  if(paused)settle()
+  elapsed=0;schedule()
+ }
+ toggle.onclick=()=>setPaused(!paused)
+ reduced.onchange=()=>setPaused(reduced.matches)
+ function sample(phrase){
+  const lines=phrase.toUpperCase().split('|')
+  pen.clearRect(0,0,w,h)
+  pen.textAlign='center'
+  pen.font='900 100px Arial, sans-serif'
+  const widest=Math.max(...lines.map(s=>pen.measureText(s).width))
+  const size=Math.min(w*.94*100/widest,h*.495,w*.188)
+  pen.font='900 '+size+'px Arial, sans-serif'
+  pen.fillText(lines[0],w/2,h/2-size*.075)
+  pen.fillText(lines[1],w/2,h/2+size*.79)
+  const data=pen.getImageData(0,0,w,h).data,coords=[]
+  for(let x=1;x<w;x+=spacing)for(let y=1;y<h;y+=spacing){
+   if(data[4*(Math.floor(y)*w+Math.floor(x))+3]>98)coords.push([x,y])
+  }
+  return coords
+ }
+ function resize(){
+  const width=canvas.clientWidth,height=canvas.clientHeight
+  if(!width||!height||(width===w&&height===h))return
+  w=width;h=height
+  const dpr=Math.min(2,devicePixelRatio)
+  canvas.width=w*dpr;canvas.height=h*dpr
+  ctx.setTransform(dpr,0,0,dpr,0,0)
+  glow.width=Math.ceil(w/5);glow.height=Math.ceil(h/5)
+  mask.width=w;mask.height=h
+  spacing=Math.max(1.7,w/335)
+  const shapes=phrases.map(sample)
+  const count=Math.max(...shapes.map(a=>a.length))
+  targets=shapes.map(shape=>Array.from({length:count},(_,i)=>shape[Math.floor(i*shape.length/count)]))
+  const rand=Math.random
+  points=Array.from({length:count},(_,i)=>({
+   x:rand()*w,y:rand()*h,vx:0,vy:0,seed:rand()*6.28,
+   r:spacing*(.54+rand()*.36),speed:.025+rand()*.045,
+   driftX:(rand()-.5)*w,driftY:(rand()-.5)*h*2
+  }))
+  const gradient=ctx.createLinearGradient(w*.07,0,w*.93,h*.6)
+  ;['#45cfff','#9deaff','#bd9aff','#ffd184','#ffdf49'].forEach((c,i)=>gradient.addColorStop(i/4,c))
+  ctx.fillStyle=gradient
+  if(paused||host.classList.contains('ready'))settle()
+  host.classList.add('ready')
+  schedule()
+ }
+ function schedule(){
+  if(visible&&!frame&&!document.hidden)frame=requestAnimationFrame(draw)
+ }
+ function draw(now){
+  frame=0
+  const dt=Math.max(.2,Math.min(1.6,(now-last)/16.67));last=now
+  if(!paused)elapsed+=dt*16.67
+  if(elapsed>(active===0?7400:4400))select((active+1)%phrases.length)
+  ctx.clearRect(0,0,w,h)
+  const scatter=paused?0:scroll,reach=Math.min(86,w*.13)
+  ctx.globalAlpha=1-scatter*.9
+  for(let i=0;i<points.length;i++){
+   const p=points[i],[tx,ty]=targets[active][i]
+   if(!paused){
+    const dx=p.x-mouse.x,dy=p.y-mouse.y,d2=dx*dx+dy*dy
+    const force=d2<reach*reach ? .65*(1-Math.sqrt(d2)/reach):0
+    const damp=.69**dt
+    p.vx=(p.vx+((tx-p.x)*p.speed+dx*force)*dt)*damp
+    p.vy=(p.vy+((ty-p.y)*p.speed+dy*force)*dt)*damp
+    p.x+=p.vx*dt;p.y+=p.vy*dt
+   }
+   const x=p.x+p.driftX*scatter,y=p.y+p.driftY*scatter
+   const r=p.r*(paused?1:1+.16*Math.sin(now*.002+p.seed))
+   ctx.fillRect(x-r/2,y-r/2,r,r)
+  }
+  light.clearRect(0,0,glow.width,glow.height)
+  light.drawImage(canvas,0,0,glow.width,glow.height)
+  ctx.globalAlpha=.48
+  ctx.drawImage(glow,0,0,w,h)
+  if(!paused)schedule()
+ }
+ function track(e){const rect=canvas.getBoundingClientRect();mouse.x=e.clientX-rect.left;mouse.y=e.clientY-rect.top}
+ function release(){mouse.x=mouse.y=-999}
+ canvas.onpointermove=canvas.onpointerdown=track
+ canvas.onpointerleave=canvas.onpointercancel=canvas.onpointerup=release
+ addEventListener('scroll',()=>{scroll=Math.min(1,Math.max(0,-canvas.getBoundingClientRect().top/h));release()},{passive:true})
+ document.addEventListener('visibilitychange',schedule)
+ new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule()}).observe(host)
+ new ResizeObserver(resize).observe(canvas)
+ resize();select(0);setPaused(paused)
 }
 buildStage()
+
+// Start each portal at the visible project illustration.
+function openPortal(card,index){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches||!modal.animate)return
+ const art=card.querySelector('.art')
+ const from=art.getBoundingClientRect(),to=modal.getBoundingClientRect()
+ const visible=from.bottom>0&&from.top<innerHeight&&!card.hidden
+ const dx=visible?from.left+from.width/2-to.left-to.width/2:0
+ const dy=visible?from.top+from.height/2-to.top-to.height/2:0
+ const timing={duration:610,easing:'cubic-bezier(.22,.75,.22,1)'}
+ const cover=document.createElement('div')
+ cover.className='portal'
+ const illustration=art.cloneNode(true)
+ illustration.querySelector('defs').remove()
+ illustration.querySelector('rect').remove()
+ cover.style.background=projects[index][7]
+ cover.append(illustration)
+ modal.append(cover)
+ modal.animate([
+  {transform:'translate('+dx+'px,'+dy+'px) scale(.52)',clipPath:'circle(16% at center)'},
+  {transform:'translate(0,0) scale(1)',clipPath:'circle(73% at center)'}
+ ],timing)
+ illustration.animate([{transform:'scale(.72)'},{transform:'scale(2.6)'}],timing)
+ const reveal=cover.animate([{opacity:1,offset:0},{opacity:1,offset:.24},{opacity:0}],timing)
+ reveal.onfinish=()=>cover.remove()
+}
 function renderDemo(body,index){
  const panel=document.createElement('div')
  panel.className='demo'
