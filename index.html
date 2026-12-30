@@ -208,7 +208,7 @@ header nav a[aria-current]{color:var(--yellow);box-shadow:inset 0 0 0 1px #ffdc4
 main section{position:relative;border-top-color:transparent}
 .ribbon{pointer-events:none;position:absolute;top:-54px;left:0;width:100%;height:98px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
 .ribbon svg{width:125%;height:100%;margin-left:-12%;display:block;opacity:.62}
-#contact .ribbon{top:-10px;height:75px;filter:brightness(.47) saturate(1.6);opacity:.66}
+#contact .ribbon{top:-10px;height:75px;opacity:.7}
 .pool b{border:1.5px solid #91620b80;box-shadow:0 5px 10px #9d590026,inset 0 4px 5px #fff9}
 .timeline:after{background:linear-gradient(#ffde4f,#ff7a57,#b895ff);box-shadow:0 0 15px #ffac8288}
 .timeline summary:before{width:15px;height:15px;left:calc(2px - clamp(30px,4vw,58px));top:0}
@@ -243,6 +243,39 @@ main section{position:relative;border-top-color:transparent}
  .rippling .pool b{animation:pondWave 4.8s ease-out calc(var(--lag) * -8) infinite both}
  @keyframes pondWave{0%{opacity:0;transform:scale(.03)}12%{opacity:1}72%{opacity:.78}100%{opacity:0;transform:scale(1.15)}}
 }
+
+/* The water has a dedicated space, clear of the text and links. */
+#contact{color:#f6fbff;background:radial-gradient(ellipse at 78% 43%,#123f60 0%,#0e203d 34%,#080f20 73%)}
+#contact h2{color:#ffdd55}
+#contact .row{border-color:#8adfff52}
+#contact a:focus-visible{outline-color:#ffda43}
+#contact a:hover{color:#8befff}
+#contact .pool{left:76%;top:43%;width:min(40vw,600px);background:radial-gradient(ellipse,#68faff5c,#2073ba40 31%,transparent 70%)}
+#contact .pool b,#contact .splash b{border:2px solid #85efff;box-shadow:0 0 12px #33d9ff85,inset 0 3px 9px #9adfff70,inset 0 -4px 10px #448bff65}
+#contact .pool b:nth-child(even){border-color:#93adff}
+#contact .pool:before{content:'';position:absolute;left:50%;top:50%;width:9%;height:7%;background:#bbffff;transform:translate(-50%,-50%);border-radius:50%;box-shadow:0 0 20px 6px #52d8ff}
+#contact .splash b{border-width:1px;opacity:.6}
+@media(max-width:820px){
+ #contact{padding-top:clamp(180px,39vw,234px);background:radial-gradient(ellipse at 50% 25%,#10375b,#0a172d 55%,#080f20)}
+ #contact .pool{left:50%;top:clamp(106px,22vw,134px);width:min(73vw,375px)}
+ #contact .row{margin-top:38px}
+}
+.sunset .satellite{transform:translate(264px,136px);filter:drop-shadow(0 0 6px #ffda43)}
+.sunset .sun-cycle{filter:drop-shadow(0 0 8px #ff945245)}
+@media(prefers-reduced-motion:no-preference){
+ .sunset.arrived .sun-cycle{animation:solar 7s ease-in-out infinite}
+ @keyframes solar{
+  0%,100%{transform:translateY(-10px);filter:drop-shadow(0 0 9px #ffbe6066)}
+  50%{transform:translateY(30px);filter:hue-rotate(-24deg) drop-shadow(0 0 14px #f66f9a88)}
+ }
+ @supports(offset-path:path('M0 0L1 1')){
+  .sunset .satellite{transform:none;offset-path:path('M3 119a157 23 0 1 0 314 0a157 23 0 1 0 -314 0');offset-distance:20%}
+  .sunset.arrived .satellite{animation:orbitSun 8s linear infinite}
+  @keyframes orbitSun{from{offset-distance:20%}to{offset-distance:120%}}
+ }
+ .rippling .pool:before{animation:waterPulse 1.6s ease-in-out infinite alternate}
+ @keyframes waterPulse{to{opacity:.6;transform:translate(-50%,-50%) scale(.58)}}
+}
 </style></head>
 <body id="top"><header><div class="wrap bar"><a class="brand" href="#top"><i></i><strong>Tushar Raj Sharma</strong></a><nav id="nav" aria-label="Portfolio sections"><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#about">About</a></nav><a class="btn" href="#contact" aria-label="Get in touch" title="Get in touch">Get in touch <b>↗</b></a><button id="menu" aria-expanded="false" aria-controls="nav">Menu</button></div></header>
 <main class="wrap"><div class="hero"><div><small><em></em> PRODUCT MANAGEMENT & ANALYTICS</small>
@@ -254,8 +287,8 @@ main section{position:relative;border-top-color:transparent}
 <section id="experience" class="split"><div><h2>Experience</h2><svg class="sunset" aria-hidden="true" viewBox="0 0 320 212">
 <defs><linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#ffe65e"/><stop offset=".54" stop-color="#ff8760"/><stop offset="1" stop-color="#bd73ff"/></linearGradient><clipPath id="sky"><path d="M0 0H320V119H0ZM0 123H320V135H0ZM0 141H320V151H0ZM0 159H320V166H0ZM0 176H320V181H0ZM0 194H320V197H0Z"/></clipPath></defs>
 <g stroke="#526589" fill="none" opacity=".55"><path d="M0 119H320M35 119a125 110 0 0 1 250 0M23 47h14m-7-7v14M276 64h16m-8-8v16"/><ellipse cx="160" cy="119" rx="157" ry="23"/></g>
-<g clip-path="url(#sky)"><circle class="disc" fill="url(#dusk)" cx="160" cy="111" r="86"/></g>
-<path stroke="#f3c2af" fill="none" d="M3 119a157 23 0 0 0 314 0"/><circle cx="264" cy="136" r="4" fill="#ffcf76"/></svg></div><div class="timeline">
+<g clip-path="url(#sky)"><g class="sun-cycle"><circle class="disc" fill="url(#dusk)" cx="160" cy="111" r="86"/></g></g>
+<path stroke="#f3c2af" fill="none" d="M3 119a157 23 0 0 0 314 0"/><circle class="satellite" cx="0" cy="0" r="6" fill="#fff4a5"/></svg></div><div class="timeline">
 <details open><summary><small>JAN 2024 – FEB 2026</small><h3>Site and Technical Engineer</h3>Lokesh Traders</summary>
 <p>I combined procurement, billing and logistics in one platform, cutting manual effort by 60%. My reconciliation tool flagged roughly 10% overbilling and helped recover an estimated ₹42,000.</p><p>Scoring vendors on delivery reliability helped raise on-time delivery from 61% to 79%.</p></details>
 <details><summary><small>DEC 2022 – DEC 2023</small><h3>Junior Data Engineer</h3>FiftyFive Technologies</summary><p>I built an AI presentation tool with LangChain and FAISS that reduced manual slide creation effort by 90%. I also built a FastAPI service with MongoDB to give users real-time feedback on workouts.</p></details>
@@ -372,7 +405,7 @@ main section{position:relative;border-top-color:transparent}
   const progress=Math.min(1,Math.max(0,(cursor-marks[0])/length))
   line.style.setProperty('--length',length+'px')
   line.style.setProperty('--progress',progress)
-  section.style.setProperty('--rise',motion.matches?'0px':(progress*34-14)+'px')
+  section.style.setProperty('--rise',motion.matches?'0px':(progress*28-6)+'px')
   jobs.forEach((job,i)=>job.classList.toggle('ahead',marks[i]>cursor))
  }
  function schedule(){if(!frame)frame=requestAnimationFrame(paint)}
