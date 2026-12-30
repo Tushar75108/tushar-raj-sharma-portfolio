@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tushar Raj Sharma | Product Management & Analytics</title>
 <meta name="description" content="Explore Tushar Raj Sharma’s product case studies, data analysis and engineering work across insurance, commerce and procurement.">
-<link rel="stylesheet" href="style.css"><script defer src="app.js?v=4"></script><style>
+<link rel="stylesheet" href="style.css"><script defer src="app.js?v=5"></script><style>
 .skillset{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:36px 30px;margin-top:36px}
 .skillset article{border-top:3px solid var(--yellow);padding-top:16px}
 .skillset h3{font-size:24px}.skillset p{font-size:16px;margin:12px 0 0}
@@ -17,13 +17,27 @@ header,.hero{position:relative}header{z-index:2}
 .bar .btn{color:var(--ink);background:#ffffff08;border:1px solid #596374}
 .bar .btn:hover,#filters [aria-pressed=true],#filters button:hover,.yellow,footer{background:var(--yellow);color:#090d16;border-color:var(--yellow)}
 p{color:#b4bdce}.hero small,.card small,summary small,dialog small,span{color:var(--yellow)}em{background:currentColor}
-.hero h1{letter-spacing:-.07em}.hero{padding:clamp(42px,4vw,70px) 0}
-.hero img{filter:drop-shadow(0 0 42px #fdda2822)}
-.stage{position:relative;min-width:0}.stage canvas{display:block;width:100%;aspect-ratio:1;cursor:grab;touch-action:pan-y}.stage canvas:active{cursor:grabbing}
-.controls{display:flex;justify-content:center;gap:6px;align-items:center;margin-top:-3%;position:relative}
-.controls button,.jump,.next{font:bold 13px Arial;padding:10px 15px;border-radius:22px;border:1px solid #40495e}
-.controls button:hover,.controls [aria-pressed=true],.jump:hover,.next:hover{background:#ffda43;color:#090d16;border-color:#ffda43}
-.controls button:last-child{width:38px;padding:10px 0}
+.hero{display:block;text-align:center;padding:clamp(34px,4vw,60px) 0 54px}
+.hero small,.hero .actions{justify-content:center}
+.hero small{letter-spacing:.13em}
+.hero small:after{content:'';height:3px;width:30px;background:currentColor}
+.hero p{margin:auto;max-width:62ch;text-wrap:pretty}
+.hero .actions{margin-top:24px}
+.hero h1{font-size:clamp(48px,10vw,140px)}
+.brand strong{font-size:17px;letter-spacing:-.6px}
+.stage{position:relative;background:radial-gradient(ellipse,#4068ff19,transparent 70%)}
+.stage canvas{width:100%;height:clamp(255px,29vw,404px);display:block;touch-action:pan-y pinch-zoom;cursor:crosshair}
+.stage.ready h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+.controls{display:flex;justify-content:center;align-items:center;margin:-6px auto 18px;gap:4px;position:relative}
+.controls button{width:34px;height:38px;display:grid;place-items:center}
+.controls button[aria-pressed]:before{content:'';width:8px;height:8px;border-radius:20px;background:#73839c;transition:width .25s}
+.controls button:hover:before,.controls button[aria-pressed=true]:before{background:var(--yellow);width:26px}
+.controls button:last-child{border:1px solid #495873;border-radius:50%;margin-left:10px;width:36px;height:36px;font-size:13px}
+@media(max-width:600px){.hero small{letter-spacing:.06em}.hero em,.hero small:after{width:16px}.brand strong{font-size:14px}.brand i{width:25px;height:25px}.hero p{font-size:15px}.stage canvas{height:clamp(174px,47vw,250px)}}
+@media(max-width:380px){.brand strong{max-width:78px;line-height:1.05}.bar .btn{gap:4px}}
+.jump,.next{font:bold 13px Arial;padding:10px 15px;border-radius:22px;border:1px solid #40495e}
+.jump:hover,.next:hover{background:#ffda43;color:#090d16;border-color:#ffda43}
+
 dialog{background:#101827;border:1px solid #485169}dialog::backdrop{background:#03060cbb;backdrop-filter:blur(8px)}
 .next,.jump{display:block;margin-top:22px;color:var(--yellow)}
 .skillset article{background:linear-gradient(135deg,#141d2e,#0f141f);padding:24px;border:1px solid #293449;border-radius:18px;transition:.3s}
@@ -31,8 +45,8 @@ dialog{background:#101827;border:1px solid #485169}dialog::backdrop{background:#
 footer .row{border-color:#1414146b}
 #meter{position:fixed;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,#76dcff,#ffda43);transform-origin:left;z-index:6}
 .demo{background:#1b273c;border-radius:14px;padding:18px;margin:20px 0}.demo input{display:block;width:100%;margin:12px 0;accent-color:var(--yellow)}.demo output{display:block;font-size:22px;font-weight:bold;color:var(--yellow);margin-top:16px}
-@media(min-width:731px) and (max-width:970px){nav{gap:14px}.controls button{padding:9px 10px}.bar{font-size:14px}}
-@media(max-width:730px){.hero{padding:36px 0}.stage{width:min(100%,410px);margin:10px auto 0}.controls button{padding:10px}.bar .btn{padding:10px 12px}.hero h1{margin:22px 0}.actions{margin-top:22px}body{background:radial-gradient(ellipse 100% 350px at 50% 600px,#14213c,transparent),var(--paper)}}
+@media(min-width:731px) and (max-width:970px){nav{gap:14px}.bar{font-size:14px}}
+@media(max-width:730px){.hero{padding:36px 0}.bar .btn{padding:10px 12px}.hero h1{margin:22px 0}.actions{margin-top:22px}body{background:radial-gradient(ellipse 100% 350px at 50% 600px,#14213c,transparent),var(--paper)}}
 @media(prefers-reduced-motion:no-preference){
 .hero>div:first-child,dialog[open],.card:not([hidden]){animation:appear .55s both}
 @keyframes appear{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
@@ -56,13 +70,20 @@ dialog article>small{padding-right:34px}
 .barlabel{display:flex;justify-content:space-between;font-size:14px;gap:8px}
 .try{display:inline-block;margin-top:16px;color:var(--yellow);font-weight:bold;font-size:15px}
 @media(max-width:500px){dialog{padding:32px 16px 18px}.demo{padding:14px}dialog h2{font-size:32px}}
+.portal{position:absolute;inset:0;pointer-events:none;display:grid;place-items:center;overflow:hidden;z-index:3}
+.portal .art{margin:0}
+@media(prefers-reduced-motion:no-preference){
+ .card .art g{transform-origin:0 0;transition:scale .45s}
+ .card:hover .art g,.card:focus-visible .art g{scale:1.04}
+ dialog[open]{animation:none}
+}
 </style></head>
-<body id="top"><header><div class="wrap bar"><a class="brand" href="#top"><i></i>TRS</a><nav id="nav"><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#about">About</a></nav><a class="btn" href="#contact">Get in touch <b>↗</b></a><button id="menu" aria-expanded="false" aria-controls="nav">Menu</button></div></header>
+<body id="top"><header><div class="wrap bar"><a class="brand" href="#top"><i></i><strong>Tushar Raj Sharma</strong></a><nav id="nav"><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#about">About</a></nav><a class="btn" href="#contact">Get in touch <b>↗</b></a><button id="menu" aria-expanded="false" aria-controls="nav">Menu</button></div></header>
 <main class="wrap"><div class="hero"><div><small><em></em> PRODUCT MANAGEMENT & ANALYTICS</small>
-<h1>Tushar Raj<br>Sharma<span>.</span></h1>
+<div class="stage"><h1>Tushar Raj<br>Sharma<span>.</span></h1></div>
 <p>I build tools that simplify everyday work and use data to decide what to build next. I’m studying Big Data Analytics at FORE School of Management.</p>
 <div class="actions"><a class="btn yellow" href="#work">View projects <b>↓</b></a><a class="resume" href="Tushar-Raj-Sharma.pdf" download>Résumé <svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 1v12m-5-5 5 5 5-5M2 12v6h16v-6"/></svg></a></div></div>
-<img src="layers.svg" alt="" width="550" height="500"></div>
+</div>
 <section id="work"><div class="row"><h2>Selected projects</h2><div id="filters"><button aria-pressed="true">All</button><button aria-pressed="false">Product</button><button aria-pressed="false">Analytics</button></div></div><div id="grid"></div></section>
 <section id="experience" class="split"><h2>Experience</h2><div>
 <details open><summary><small>JAN 2024 – FEB 2026</small><h3>Site and Technical Engineer</h3>Lokesh Traders</summary>
